@@ -1,11 +1,7 @@
--- ========================================================
--- StudySync - Supabase SQL Schema
--- Run this script in the Supabase SQL Editor to set up
--- all required tables, columns, indexes, and RLS policies.
--- Safe to re-run (idempotent).
--- ========================================================
+-- StudySync Supabase Schema
+-- Run in the Supabase SQL Editor to create tables, indexes, and per-user RLS policies.
 
--- 1. Subjects Table
+-- Subjects
 CREATE TABLE IF NOT EXISTS subjects (
   "id" TEXT PRIMARY KEY,
   "userId" TEXT,
@@ -16,7 +12,7 @@ CREATE TABLE IF NOT EXISTS subjects (
 
 ALTER TABLE subjects ADD COLUMN IF NOT EXISTS "userId" TEXT;
 
--- 2. Schedule Table
+-- Schedule blocks
 CREATE TABLE IF NOT EXISTS schedule (
   "id" TEXT PRIMARY KEY,
   "userId" TEXT,
@@ -30,7 +26,7 @@ CREATE TABLE IF NOT EXISTS schedule (
 
 ALTER TABLE schedule ADD COLUMN IF NOT EXISTS "userId" TEXT;
 
--- 3. Tasks & Deadlines Table
+-- Tasks and deadlines
 CREATE TABLE IF NOT EXISTS tasks (
   "id" TEXT PRIMARY KEY,
   "userId" TEXT,
@@ -44,7 +40,7 @@ CREATE TABLE IF NOT EXISTS tasks (
 
 ALTER TABLE tasks ADD COLUMN IF NOT EXISTS "userId" TEXT;
 
--- 4. Study Logs Table (Focus Timer History)
+-- Study logs (focus timer history)
 CREATE TABLE IF NOT EXISTS study_logs (
   "id" TEXT PRIMARY KEY,
   "userId" TEXT,
@@ -56,27 +52,39 @@ CREATE TABLE IF NOT EXISTS study_logs (
 
 ALTER TABLE study_logs ADD COLUMN IF NOT EXISTS "userId" TEXT;
 
--- 5. Indexes for faster per-user queries
+-- Indexes for per-user queries
 CREATE INDEX IF NOT EXISTS idx_subjects_user_id ON subjects ("userId");
 CREATE INDEX IF NOT EXISTS idx_schedule_user_id ON schedule ("userId");
 CREATE INDEX IF NOT EXISTS idx_tasks_user_id ON tasks ("userId");
 CREATE INDEX IF NOT EXISTS idx_study_logs_user_id ON study_logs ("userId");
 
--- 6. Enable Row Level Security (RLS)
+-- Row Level Security
 ALTER TABLE subjects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE schedule ENABLE ROW LEVEL SECURITY;
 ALTER TABLE tasks ENABLE ROW LEVEL SECURITY;
 ALTER TABLE study_logs ENABLE ROW LEVEL SECURITY;
 
--- 7. Access Policies (Re-created cleanly so script can be re-run safely)
+-- Strict per-user policies
 DROP POLICY IF EXISTS "Allow all on subjects" ON subjects;
-CREATE POLICY "Allow all on subjects" ON subjects FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Allow all on subjects" ON subjects
+  FOR ALL
+  USING (auth.uid()::text = "userId")
+  WITH CHECK (auth.uid()::text = "userId");
 
 DROP POLICY IF EXISTS "Allow all on schedule" ON schedule;
-CREATE POLICY "Allow all on schedule" ON schedule FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Allow all on schedule" ON schedule
+  FOR ALL
+  USING (auth.uid()::text = "userId")
+  WITH CHECK (auth.uid()::text = "userId");
 
 DROP POLICY IF EXISTS "Allow all on tasks" ON tasks;
-CREATE POLICY "Allow all on tasks" ON tasks FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Allow all on tasks" ON tasks
+  FOR ALL
+  USING (auth.uid()::text = "userId")
+  WITH CHECK (auth.uid()::text = "userId");
 
 DROP POLICY IF EXISTS "Allow all on study_logs" ON study_logs;
-CREATE POLICY "Allow all on study_logs" ON study_logs FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Allow all on study_logs" ON study_logs
+  FOR ALL
+  USING (auth.uid()::text = "userId")
+  WITH CHECK (auth.uid()::text = "userId");

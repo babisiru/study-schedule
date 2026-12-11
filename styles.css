@@ -1,25 +1,21 @@
-/* ========================================================
-   STUDYSYNC MODERN FRONTEND STYLESHEET
-   Clean Authentic Slate Palette (No AI neon glow)
-   ======================================================== */
+/* StudySync stylesheet */
 
 :root {
-  /* Real, Natural Professional Dark Palette (Clean Slate & Obsidian) */
-  --bg-app: #0d1117;          /* Authentic dark slate */
-  --bg-sidebar: #161b22;      /* Natural sidebar contrast */
-  --bg-card: #1c2128;         /* Solid, readable, comfortable card background */
+  --bg-app: #0d1117;
+  --bg-sidebar: #161b22;
+  --bg-card: #1c2128;
   --bg-card-hover: #22272e;
   --bg-input: #10141a;
-  --border-color: #30363d;    /* Crisp, clean, authentic border lines */
+  --border-color: #30363d;
   --border-light: rgba(255, 255, 255, 0.06);
 
   --text-primary: #f0f6fc;
   --text-secondary: #8b949e;
   --text-muted: #6e7681;
 
-  --accent-primary: #2563eb;   /* Authentic focus blue (Apple / Linear style) */
+  --accent-primary: #2563eb;
   --accent-primary-hover: #1d4ed8;
-  --accent-glow: rgba(37, 99, 235, 0.12); /* Subtle soft shadow, NOT neon AI glare */
+  --accent-glow: rgba(37, 99, 235, 0.12);
 
   --success: #10b981;
   --success-bg: rgba(16, 185, 129, 0.12);
@@ -60,9 +56,6 @@ body.theme-light {
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
   --shadow-md: 0 3px 8px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.1);
-}
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.1);
 }
 
 /* Base Reset */
@@ -208,7 +201,15 @@ body {
 }
 
 .streak-icon {
-  font-size: 1.6rem;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--warning-bg);
+  color: var(--warning);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .streak-info {
@@ -848,9 +849,7 @@ body {
   border-color: var(--accent-primary);
 }
 
-/* ========================================================
-   WEEKLY TIMETABLE
-   ======================================================== */
+/* Weekly Timetable */
 .timetable-controls {
   display: flex;
   align-items: center;
@@ -1005,9 +1004,7 @@ body {
   background: var(--accent-glow);
 }
 
-/* ========================================================
-   FOCUS TIMER (POMODORO)
-   ======================================================== */
+/* Focus Timer (Pomodoro) */
 .focus-timer-container {
   max-width: 600px;
   margin: 0 auto;
@@ -1185,9 +1182,7 @@ body {
   gap: 0.8rem;
 }
 
-/* ========================================================
-   TASKS & DEADLINES TAB
-   ======================================================== */
+/* Tasks & Deadlines */
 .panel-header-bar {
   display: flex;
   justify-content: space-between;
@@ -1305,9 +1300,7 @@ body {
   color: var(--success);
 }
 
-/* ========================================================
-   ANALYTICS & SUBJECTS
-   ======================================================== */
+/* Analytics & Subjects */
 .analytics-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1419,9 +1412,7 @@ body {
   font-size: 0.85rem;
 }
 
-/* ========================================================
-   MODALS & POPUPS
-   ======================================================== */
+/* Modals & Popups */
 .modal-backdrop {
   position: fixed;
   top: 0;
@@ -1672,9 +1663,7 @@ body {
   }
 }
 
-/* ========================================================
-   USER PROFILE & AUTHENTICATION STYLES
-   ======================================================== */
+/* User Profile & Auth */
 .user-profile-card {
   display: flex;
   align-items: center;
@@ -1802,9 +1791,7 @@ body {
   margin-top: 0.5rem;
 }
 
-/* ========================================================
-   AMBIENT BACKGROUND SOUNDS BAR
-   ======================================================== */
+/* Ambient Sounds Bar */
 .ambient-sound-bar {
   display: flex;
   align-items: center;
@@ -1852,9 +1839,7 @@ body {
   border-color: var(--accent-primary);
 }
 
-/* ========================================================
-   CONFETTI CELEBRATION CANVAS
-   ======================================================== */
+/* Confetti Canvas */
 .confetti-canvas {
   position: fixed;
   top: 0;
@@ -1865,9 +1850,7 @@ body {
   z-index: 9999;
 }
 
-/* ========================================================
-   LANDING AUTH WALL & INTERACTIVE PROTOTYPE
-   ======================================================== */
+/* Landing Auth View & Preview */
 .landing-auth-view {
   min-height: 100vh;
   display: flex;
@@ -1954,6 +1937,8 @@ body {
 .landing-trust-row {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin-top: 1.5rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--border-color);
@@ -1961,7 +1946,13 @@ body {
   color: var(--text-secondary);
 }
 
-/* Prototype Showcase Frame */
+.landing-trust-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Preview Frame */
 .landing-preview-col {
   display: flex;
   flex-direction: column;
